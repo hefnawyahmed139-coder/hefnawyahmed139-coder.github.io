@@ -20,6 +20,7 @@ hero.addEventListener('click', toggle);
 hero.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 aud.onplay = () => { document.body.classList.add('talking'); tapEl.textContent = 'Tap to stop'; };
 aud.onpause = aud.onended = () => { document.body.classList.remove('talking'); tapEl.textContent = 'Tap my photo'; };
+function getLevelPeek() { return level; }
 function getLevel() {
   if (aud.paused) { level *= 0.9; return level; }
   let v = 0;
@@ -38,6 +39,18 @@ const setT = (x, y) => { tx = (x / innerWidth) * 2 - 1; ty = (y / innerHeight) *
 addEventListener('pointermove', e => setT(e.clientX, e.clientY));
 addEventListener('deviceorientation', e => { if (e.gamma != null) { tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); } });
 
+let sc = 0, scS = 0;
+const prog = document.getElementById('prog'), nav = document.querySelector('.nav');
+function onScroll() { const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; sc = Math.min(1, scrollY / (innerHeight * 0.8)); nav.classList.toggle('sm', scrollY > 30);
+  document.documentElement.style.setProperty('--sy', scrollY + 'px'); }
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const roles = ['Computer science student \u00b7 Zagazig University', 'Learning Python & C++', 'Arabic \u2194 English translator', 'Builds small programs that work'];
+const roleEl = document.getElementById('role'); let ri = 0;
+setInterval(() => { roleEl.classList.add('out'); setTimeout(() => { ri = (ri + 1) % roles.length; roleEl.textContent = roles[ri]; roleEl.classList.remove('out'); }, 350); }, 3200);
+document.querySelectorAll('.tilt').forEach(el => {
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-2px)`; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
 const host = document.getElementById('scene');
 function fallback() {
   const img = document.getElementById('fallback'); img.src = A.photo2 || A.photo; img.hidden = false; host.hidden = true;
@@ -76,22 +89,35 @@ try {
   const ringMat = new THREE.MeshBasicMaterial({ color: 0x2fa88a, transparent: true, opacity: 0.18 });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.012, 8, 120), ringMat); ring.rotation.x = 1.25; scene.add(ring);
   const ring2 = ring.clone(); ring2.scale.setScalar(1.15); ring2.rotation.set(1.1, 0.2, 0); scene.add(ring2);
+  // soft pastel particles floating at different depths
+  const N = 140, pp = new Float32Array(N * 3), pc = new Float32Array(N * 3), pal = [[.75,.93,.88],[.81,.91,1],[1,.89,.82]];
+  for (let i = 0; i < N; i++) { pp[i*3] = (Math.random()-.5)*7; pp[i*3+1] = (Math.random()-.5)*4.2; pp[i*3+2] = -2.5 + Math.random()*4; const c = pal[i%3]; pc.set(c, i*3); }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.BufferAttribute(pc, 3));
+  const dot = document.createElement('canvas'); dot.width = dot.height = 64; const dg = dot.getContext('2d'); const gr = dg.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'#fff'); gr.addColorStop(1,'rgba(255,255,255,0)'); dg.fillStyle = gr; dg.fillRect(0,0,64,64);
+  const pts = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.16, map: new THREE.CanvasTexture(dot), vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false }));
+  scene.add(pts);
+  // warm glow behind head
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(dot), color: 0xbfeee0, transparent: true, opacity: 0.8, depthWrite: false }));
+  glow.scale.set(4.2, 4.2, 1); glow.position.set(0, 0.2, -1.2); scene.add(glow);
   let R = 1.5;
-  const resize = () => { const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.fov = r.width / r.height < 0.8 ? 36 : 30; camera.updateProjectionMatrix(); R = camera.aspect < 0.9 ? 0.95 : 1.5; ring2.scale.setScalar(1.15 * R / 1.5); };
+  const resize = () => { const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.fov = r.width / r.height < 0.8 ? 36 : 30; camera.updateProjectionMatrix(); R = camera.aspect < 0.9 ? 0.78 : 1.5; ring2.scale.setScalar(1.15 * R / 1.5); };
   resize(); addEventListener('resize', resize);
   let cx = 0, cy = 0; const t0 = performance.now();
   (function loop(t) {
     const s = (t - t0) / 1000;
-    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; scS += (sc - scS) * 0.07;
+    const pos = pg.attributes.position.array; for (let i = 0; i < N; i++) { pos[i*3+1] += 0.0025 + (i%5)*0.0008; if (pos[i*3+1] > 2.2) pos[i*3+1] = -2.2; pos[i*3] += Math.sin(s + i) * 0.0008; } pg.attributes.position.needsUpdate = true;
+    pts.rotation.y = cx * 0.15 + scS * 0.8; glow.material.opacity = 0.65 + Math.sin(s * 1.3) * 0.1 + getLevelPeek() * 0.3;
+    camera.position.z = 6 + scS * 2.2; camera.position.y = 0.1 - scS * 0.5;
     const lv = getLevel();
     mat.displacementScale = 0.4 + lv * 0.25;
     mesh.rotation.z = Math.sin(s * 9) * lv * 0.04;
     mesh.scale.setScalar(1 + lv * 0.035);
-    mesh.rotation.y = cx * 0.55 + Math.sin(s * 0.8) * 0.06 + Math.sin(s * 5) * lv * 0.05;
+    mesh.rotation.y = cx * 0.55 + scS * 0.9 + Math.sin(s * 0.8) * 0.06 + Math.sin(s * 5) * lv * 0.05;
     mesh.rotation.x = cy * 0.25 - lv * 0.05;
     mesh.position.y = 0.2 + Math.sin(s * 1.2) * 0.02;
     orbit.rotation.y = 0; ring.scale.setScalar((R / 1.5) * (1 + lv * 0.12)); ring.rotation.z = s * 0.15; ring2.rotation.z = -s * 0.1;
-    items.forEach(it => { const an = it.a + s * 0.35, sn = Math.sin(an); it.sp.position.set(Math.cos(an) * R, 0.2 - 0.62 * sn + it.y * 0.25 + Math.sin(s + it.a) * 0.04, sn * 0.9 - 0.1); const k = 0.62 + 0.25 * (sn * 0.5 + 0.5); it.sp.scale.set(0.9 * k, 0.39 * k, 1); });
+    items.forEach(it => { const an = it.a + s * 0.35 + scS * 2.5, sn = Math.sin(an); it.sp.position.set(Math.cos(an) * R * (1 + scS * 0.5), 0.2 - 0.62 * sn + it.y * 0.25 + Math.sin(s + it.a) * 0.04, sn * 0.9 - 0.1); const k = 0.62 + 0.25 * (sn * 0.5 + 0.5); it.sp.scale.set(0.9 * k, 0.39 * k, 1); });
     ring.rotation.y = cx * 0.2; ring2.rotation.y = cx * 0.2; orbit.rotation.y = cx * 0.3;
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
