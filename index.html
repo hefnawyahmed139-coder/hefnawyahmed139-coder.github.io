@@ -1,86 +1,355 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="theme-color" content="#0b1020">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abo Yazan | Ahmed Hefnawy, Computer Science Student</title>
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<meta name="description" content="Abo Yazan (Ahmed Hefnawy), first-year computer science student at Zagazig University. Python, C++, SQL, Excel and Arabic-English translation.">
-<link rel="stylesheet" href="style.css?v=5">
-</head>
-<body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Allura&display=swap" rel="stylesheet">
+<style>:root{--bg:#04112b;--bg2:#072a5c;--cy:#5ad6ff;--bl:#2f7bff;--ink:#eaf6ff;--mute:#8fb0d6;--line:#5ad6ff33;--f:'Anton','Impact','Arial Narrow Bold',sans-serif;--b:'Space Grotesk','Segoe UI',system-ui,sans-serif;--lv:0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 800px at 70% 0%,#0a3777,#04112b 60%),#04112b;color:var(--ink);font-family:var(--b);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.topo{position:fixed;inset:-10% 0;width:100%;height:120%;z-index:-2;opacity:.55;pointer-events:none}
+.topo path{fill:none;stroke:var(--cy);stroke-width:1;opacity:.35}
+.vig{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#02081a 110%)}
+.cur{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,#5ad6ff26,transparent 65%);pointer-events:none;z-index:0;transition:opacity .3s;opacity:0}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--cy),var(--bl));transform-origin:0 50%;transform:scaleX(0)}
+
+/* preloader */
+.pre{position:fixed;inset:0;z-index:100;background:#030c20;display:grid;place-items:center;transition:transform 1s cubic-bezier(.77,0,.18,1)}
+.pre.done{transform:translateY(-101%)}
+.pre-in{text-align:center;width:min(70vw,360px)}
+.pre-name{font-family:var(--f);font-size:clamp(34px,8vw,56px);letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px var(--cy)}
+.pre-bar{height:2px;background:#5ad6ff22;margin:18px 0 10px;overflow:hidden}.pre-bar i{display:block;height:100%;width:0;background:var(--cy);box-shadow:0 0 14px var(--cy)}
+.pre-n{font-size:13px;letter-spacing:.3em;color:var(--mute)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,44px);transition:.3s}
+.nav.sm{background:#04112bcc;backdrop-filter:blur(12px);padding-top:8px;padding-bottom:8px;border-bottom:1px solid #5ad6ff1f}
+.logo{display:flex;align-items:center;gap:10px;background:#000;border:1px solid #ffffff2e;border-radius:12px;padding:3px 14px 3px 4px;font-family:Georgia,serif;letter-spacing:.06em;font-size:15px}
+.logo img{height:34px;display:block;border-radius:8px}
+.nav nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);font-size:14px;color:var(--mute)}
+.nav nav a:hover{color:var(--cy)}
+.pill{border:1px solid var(--cy);color:var(--cy)!important;padding:8px 18px;border-radius:999px;transition:.25s}
+.pill:hover{background:var(--cy);color:#04112b!important;box-shadow:0 0 24px #5ad6ff88}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:96px clamp(16px,4vw,44px) 40px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.giant{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:var(--f);font-size:clamp(110px,24vw,380px);line-height:.86;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #5ad6ff55;white-space:nowrap;pointer-events:none;user-select:none}
+.giant span{display:block;will-change:transform}
+.hero-grid{position:relative;z-index:2;max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr auto .6fr;gap:clamp(20px,3vw,50px);align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--cy);margin-bottom:14px}
+.h1{font-family:var(--f);font-weight:400;text-transform:uppercase;font-size:clamp(64px,9.5vw,150px);line-height:.92;display:block}
+.h1 .ln{display:block}
+.h1 .out{color:transparent;-webkit-text-stroke:2px var(--cy)}
+.lead{margin-top:22px;max-width:30em;color:var(--mute);font-size:clamp(15px,1.5vw,18px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cy);color:#04112b;font-weight:700;padding:14px 26px;border-radius:999px;box-shadow:0 0 30px #5ad6ff55;transition:box-shadow .3s,background .3s}
+.btn:hover{box-shadow:0 0 50px #5ad6ffaa}
+.btn i{font-style:normal}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #5ad6ff88;box-shadow:none}
+.btn.ghost:hover{background:#5ad6ff1c}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px}
+.eq b{width:3px;background:var(--cy);height:5px;border-radius:2px;transition:height .1s}
+.talking .eq b:nth-child(1){animation:eq .5s infinite alternate}.talking .eq b:nth-child(2){animation:eq .4s .1s infinite alternate}.talking .eq b:nth-child(3){animation:eq .6s .05s infinite alternate}
+@keyframes eq{to{height:14px}}
+
+/* photo */
+.photo{position:relative;width:min(34vw,340px);aspect-ratio:9/16;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;perspective:900px}
+.photo-in{position:absolute;inset:0;border-radius:26px;overflow:hidden;border:1px solid #5ad6ff88;box-shadow:0 0 calc(30px + var(--lv)*70px) #5ad6ff66,0 30px 70px #000a;transform-style:preserve-3d;will-change:transform}
+.photo-in img{width:100%;height:100%;object-fit:contain;background:#0a0f1a;display:block;transform:scale(1.001)}
+.edge{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px 6px #04112b99;border-radius:26px}
+.duo{position:absolute;inset:0;background:linear-gradient(180deg,#1a63ff,#0a2a78);mix-blend-mode:color;clip-path:inset(0 0 0 0);opacity:.95}
+.duo:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#5ad6ff22 0 1px,transparent 1px 4px)}
+.scanline{position:absolute;left:0;right:0;top:0;height:3px;background:var(--cy);box-shadow:0 0 22px 6px #5ad6ffaa;opacity:0}
+.ready .duo{animation:wipe 1.6s .5s cubic-bezier(.65,0,.25,1) forwards}
+.ready .scanline{animation:scan 1.6s .5s cubic-bezier(.65,0,.25,1) forwards}
+@keyframes wipe{to{clip-path:inset(100% 0 0 0)}}
+@keyframes scan{0%{opacity:1;top:0}95%{opacity:1}100%{opacity:0;top:100%}}
+.stk{position:absolute;background:#fff;color:#04112b;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;box-shadow:0 10px 24px #0008;white-space:nowrap;opacity:0;transform:scale(.6) rotate(0);transition:.6s cubic-bezier(.3,1.6,.5,1)}
+.ready .stk{opacity:1}
+.s1{left:-30px;top:14%;--r:-8deg}.s2{right:-34px;top:46%;--r:7deg;background:var(--cy)}.s3{left:-18px;bottom:16%;--r:5deg}
+.ready .s1{transform:scale(1) rotate(-8deg);transition-delay:1.6s}.ready .s2{transform:scale(1) rotate(7deg);transition-delay:1.9s}.ready .s3{transform:scale(1) rotate(5deg);transition-delay:2.2s}
+.hint{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:#030c20e6;color:var(--cy);border:1px solid #5ad6ffaa;padding:7px 18px;border-radius:999px;font-weight:700;font-size:13px;box-shadow:0 0 22px #5ad6ff44;white-space:nowrap;animation:pul 1.8s ease-in-out infinite}
+.talking .hint{animation:none}
+@keyframes pul{50%{transform:translateX(-50%) scale(1.07)}}
+.hero-r .cap{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.idx{list-style:none;padding:0;border-top:1px solid var(--line)}
+.idx li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-weight:500;transition:.25s}
+.idx li i{font-style:normal;font-size:12px;color:var(--cy);width:22px}
+.idx li:hover{padding-left:10px;color:var(--cy);text-shadow:0 0 16px #5ad6ff88}
+.scrollhint{position:absolute;left:50%;bottom:14px;z-index:2;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--mute);animation:bob 1.8s ease-in-out infinite}
+.scrollhint:after{content:"";display:block;width:1px;height:26px;margin:6px auto 0;background:linear-gradient(var(--cy),transparent)}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:#04112b99;white-space:nowrap}
+.marq-t{display:inline-block;font-family:var(--f);font-size:clamp(34px,6vw,76px);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px #5ad6ffaa;will-change:transform}
+.marq-t b{color:var(--cy);-webkit-text-stroke:0;margin:0 .4em;font-weight:400}
+
+/* sections */
+.sec{max-width:1100px;margin:0 auto;padding:clamp(70px,11vw,140px) clamp(16px,4vw,44px) 20px}
+.num{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--cy);margin-bottom:12px}
+.h2{font-family:var(--f);font-weight:400;text-transform:uppercase;font-size:clamp(40px,7vw,96px);line-height:1;margin-bottom:34px}
+.big{font-family:var(--f);font-weight:400;text-transform:uppercase;font-size:clamp(70px,16vw,230px);line-height:.95;color:transparent;-webkit-text-stroke:2px var(--cy);margin-bottom:30px}
+.about-card{position:relative;background:linear-gradient(135deg,#0b2f68aa,#06193d88);border:1px solid #5ad6ff44;border-radius:26px;padding:clamp(22px,4vw,44px);font-size:clamp(16px,1.8vw,21px);max-width:820px;box-shadow:0 0 50px #2f7bff22}
+.sig{display:block;margin-top:14px;font-family:'Allura','Brush Script MT',cursive;font-size:clamp(44px,6vw,72px);color:var(--cy);line-height:1;text-shadow:0 0 22px #5ad6ff77;transform:rotate(-4deg)}
+.rows{border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:50px 1fr 1.3fr auto;gap:18px;align-items:baseline;padding:26px 6px;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
+.row i{font-style:normal;font-size:13px;color:var(--cy)}
+.row h3{font-family:var(--f);font-weight:400;font-size:clamp(24px,3.4vw,44px);text-transform:uppercase;letter-spacing:.01em}
+.row p{color:var(--mute)}
+.row .go{color:var(--cy);font-weight:700;white-space:nowrap}
+.row:hover{background:linear-gradient(90deg,#5ad6ff18,transparent);padding-left:18px}
+.row:hover h3{color:var(--cy);text-shadow:0 0 24px #5ad6ff77}
+.proj{grid-template-columns:50px 1fr 1.3fr auto}
+.edu{display:flex;gap:16px;align-items:flex-start;font-size:clamp(16px,1.8vw,20px)}
+.edu small{color:var(--mute)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 6px #5ad6ff33,0 0 24px var(--cy);margin-top:8px;flex:none}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:820px}
+.links a{text-align:center;padding:16px;border:1px solid #5ad6ff66;border-radius:999px;font-weight:700;transition:.25s}
+.links a:hover{background:var(--cy);color:#04112b;box-shadow:0 0 34px #5ad6ff88}
+footer{text-align:center;color:var(--mute);padding:70px 20px 40px;font-size:13px}
+
+/* reveal + split */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+[data-split] .ch{display:inline-block;opacity:0;transform:translateY(.7em) rotate(6deg);transition:opacity .6s,transform .8s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i)*40ms)}
+[data-split].in .ch{opacity:1;transform:none}
+.sp{display:inline-block;width:.28em}
+
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
+ .hero-l{order:2;display:flex;flex-direction:column;align-items:center}.hero-c{order:1}.hero-r{display:none}
+ .photo{width:min(62vw,270px)}
+ .s1{left:-18px}.s2{right:-20px}.s3{left:-10px}
+ .row{grid-template-columns:34px 1fr;gap:6px 12px}.row p,.row .go{grid-column:2}
+ .nav nav a:not(.pill){display:none}
+ .logo span{display:none}.logo{padding:3px 4px}
+ .scrollhint{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pre{display:none}.duo{display:none}.rv,[data-split] .ch{opacity:1;transform:none}.stk{opacity:1;transform:none}}
+</style></head><body><div id="pre" class="pre" aria-hidden="true">
+  <div class="pre-in"><div class="pre-name">ABO YAZAN</div><div class="pre-bar"><i></i></div><div class="pre-n"><span id="preN">0</span>%</div></div>
+</div>
 <div id="prog" class="prog"></div>
-<div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<svg id="topo" class="topo" aria-hidden="true"></svg>
+<div class="vig"></div>
+<div id="cur" class="cur" aria-hidden="true"></div>
 
 <header class="nav">
   <a class="logo" href="#top" aria-label="Abo Yazan"><img src="data:image/png;base64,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" alt="Abo Yazan, crown AY logo"><span>Abo Yazan</span></a>
-  <nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#project">Project</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact" class="pill mag">Let's talk</a></nav>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="hero-3d" id="hero3d" role="button" tabindex="0" aria-label="Tap Ahmed's photo to hear his intro">
-      <div class="aura"></div>
-      <div class="frame" id="frame"><img id="ph" alt="Ahmed Hefnawy" draggable="false"><span class="shine"></span></div>
-      <div id="scene" class="scene"></div>
-      <div class="tap" id="tap">Tap my photo</div>
+    <div class="giant" aria-hidden="true"><span data-par="-.12">AHMED</span><span data-par=".1">HEFNAWY</span></div>
+    <div class="hero-grid">
+      <div class="hero-l">
+        <p class="eyebrow rv">Abo Yazan &middot; Portfolio 2026</p>
+        <h1 class="h1" aria-label="Ahmed Hefnawy"><span class="ln" data-split>Ahmed</span><span class="ln out" data-split>Hefnawy</span></h1>
+        <p class="lead rv">First-year computer science student at Zagazig University. I write Python and C++ and I like small programs that actually work.</p>
+        <div class="cta rv">
+          <a href="#contact" class="btn mag">Let's talk <i>&rarr;</i></a><a href="cv.pdf" download="Ahmed_Hefnawy_CV.pdf" class="btn ghost mag" dir="auto">Download CV &middot; تحميل السيرة الذاتية <i>&darr;</i></a>
+          <button class="btn ghost mag" id="play" type="button"><span class="eq"><b></b><b></b><b></b></span><span id="playT">Hear my intro</span></button>
+        </div>
+      </div>
+      <div class="hero-c">
+        <div class="photo" id="photo" role="button" tabindex="0" aria-label="Ahmed's photo. Tap to hear his intro">
+          <div class="photo-in">
+            <img id="ph" alt="Ahmed Hefnawy standing in a mirror, white shirt" draggable="false">
+            <div class="duo"></div>
+            <div class="scanline"></div>
+            <div class="edge"></div>
+          </div>
+          <span class="stk s1">CS @ Zagazig</span>
+          <span class="stk s2">Python &middot; C++</span>
+          <span class="stk s3">AR &harr; EN</span>
+          <span class="hint" id="hint">Tap me</span>
+        </div>
+      </div>
+      <aside class="hero-r rv" aria-label="Skills index">
+        <p class="cap">Index</p>
+        <ol class="idx">
+          <li><i>01</i>Python</li><li><i>02</i>C++</li><li><i>03</i>SQL</li><li><i>04</i>HTML &amp; CSS</li><li><i>05</i>Git &amp; GitHub</li><li><i>06</i>Excel</li><li><i>07</i>AR &harr; EN</li>
+        </ol>
+      </aside>
     </div>
-    <p class="brand">Abo Yazan</p>
-    <h1>Ahmed Hefnawy</h1>
-    <p class="role" id="role">Computer science student &middot; Zagazig University</p>
-    <p class="scrollhint">scroll &darr;</p>
+    <p class="scrollhint">scroll</p>
   </section>
 
-  <section id="about" class="card reveal">
-    <h2><i>01</i>About</h2>
-    <p>I'm a first-year student at the Faculty of Computers and Information, Zagazig University. I'm learning Python and C++, and I like building small programs that actually work. I also work with Excel and Microsoft Office, and Arabic is my native language, so I translate between Arabic and English.</p>
-  </section>
+  <div class="marq" aria-hidden="true"><div class="marq-t" id="marq"></div></div>
 
-  <section id="skills" class="card reveal">
-    <h2><i>02</i>Skills</h2>
-    <div class="grid3">
-      <div class="skill tilt"><h4>Programming</h4><div class="chips"><span>Python</span><span>C++</span><span>SQL</span></div></div>
-      <div class="skill tilt"><h4>Web &amp; tools</h4><div class="chips"><span>HTML</span><span>CSS</span><span>Git &amp; GitHub</span><span>Command Line</span></div></div>
-      <div class="skill tilt"><h4>Office &amp; languages</h4><div class="chips"><span>Excel</span><span>Microsoft Office</span><span>Arabic &harr; English translation</span></div></div>
+  <section id="about" class="sec about">
+    <p class="num rv">01 &mdash; About</p>
+    <h2 class="h2" data-split>Message from Ahmed</h2>
+    <div class="about-card rv">
+      <p>I'm a first-year student at the Faculty of Computers and Information, Zagazig University. I'm learning Python and C++, and I like building small programs that actually work. I also work with Excel and Microsoft Office, and Arabic is my native language, so I translate between Arabic and English.</p>
+      <span class="sig">Ahmed</span>
     </div>
   </section>
 
-  <section id="project" class="card reveal">
-    <h2><i>03</i>Project</h2>
-    <a class="project tilt" href="invoice/" target="_blank" rel="noopener">
-      <h3>Abo Yazan Invoice App</h3>
-      <p>A web app for making invoices, built under the Abo Yazan brand. Open it live in the browser.</p>
-      <span class="tags"><b>Web app</b><b>Live</b></span>
-    </a>
-    <a class="project tilt" href="https://github.com/hefnawyahmed139-coder/cpp-invoice-program" target="_blank" rel="noopener">
-      <h3>C++ Invoice Program</h3>
-      <p>A console program I wrote that calculates and prints a clean invoice. Open source on GitHub.</p>
-      <span class="tags"><b>C++</b><b>Command Line</b></span>
-    </a>
+  <section id="skills" class="sec">
+    <p class="num rv">02 &mdash; Skills</p>
+    <h2 class="h2" data-split>What I work with</h2>
+    <div class="rows">
+      <div class="row rv"><i>01</i><h3>Programming</h3><p>Python &middot; C++ &middot; SQL</p></div>
+      <div class="row rv"><i>02</i><h3>Web &amp; tools</h3><p>HTML &middot; CSS &middot; Git &amp; GitHub &middot; Command Line</p></div>
+      <div class="row rv"><i>03</i><h3>Office</h3><p>Excel &middot; Microsoft Office</p></div>
+      <div class="row rv"><i>04</i><h3>Languages</h3><p>Arabic &harr; English translation</p></div>
+    </div>
   </section>
 
-  <section class="card reveal">
-    <h2><i>04</i>Education</h2>
-    <div class="tl"><span class="dot"></span><p><strong>B.Sc. Computer Science, first year</strong><br>Faculty of Computers and Information, Zagazig University<br><small>Abu Kabir, Sharqia, Egypt</small></p></div>
+  <section id="work" class="sec">
+    <p class="num rv">03 &mdash; Work</p>
+    <h2 class="h2" data-split>Things I built</h2>
+    <div class="rows">
+      <a class="row proj rv mag" href="invoice/" target="_blank" rel="noopener"><i>01</i><h3>Abo Yazan Invoice App</h3><p>A web app for making invoices, built under the Abo Yazan brand.</p><span class="go">Open live &nearr;</span></a>
+      <a class="row proj rv mag" href="https://github.com/hefnawyahmed139-coder/cpp-invoice-program" target="_blank" rel="noopener"><i>02</i><h3>C++ Invoice Program</h3><p>A console program that calculates and prints a clean invoice. Open source on GitHub.</p><span class="go">View code &nearr;</span></a>
+    </div>
   </section>
 
-  <section id="contact" class="card reveal">
-    <h2><i>05</i>Let's talk</h2>
-    <div class="links">
-      <a href="mailto:hefnawyahmed139@gmail.com">Email</a>
-      <a href="https://github.com/hefnawyahmed139-coder" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/ahmed-hefnawy-736302446/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.codedex.io/@abonasser2008" target="_blank" rel="noopener">Codedex</a>
-      <a href="https://www.instagram.com/abo_nasser1938" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@ahmedhefnawy70" target="_blank" rel="noopener">TikTok</a>
+  <section class="sec">
+    <p class="num rv">04 &mdash; Education</p>
+    <h2 class="h2" data-split>Where I study</h2>
+    <div class="edu rv"><span class="dot"></span><div><strong>B.Sc. Computer Science, first year</strong><br>Faculty of Computers and Information, Zagazig University<br><small>Abu Kabir, Sharqia, Egypt</small></div></div>
+  </section>
+
+  <section id="contact" class="sec contact">
+    <p class="num rv">05 &mdash; Contact</p>
+    <h2 class="big" data-split>Let's talk</h2>
+    <div class="links rv">
+      <a class="mag" href="cv.pdf" download="Ahmed_Hefnawy_CV.pdf" dir="auto"><b>Download CV · تحميل السيرة</b></a><a class="mag" href="mailto:hefnawyahmed139@gmail.com">Email</a>
+      <a class="mag" href="https://github.com/hefnawyahmed139-coder" target="_blank" rel="noopener">GitHub</a>
+      <a class="mag" href="https://www.linkedin.com/in/ahmed-hefnawy-736302446/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="mag" href="https://www.codedex.io/@abonasser2008" target="_blank" rel="noopener">Codedex</a>
+      <a class="mag" href="https://www.instagram.com/abo_nasser1938" target="_blank" rel="noopener">Instagram</a>
+      <a class="mag" href="https://www.tiktok.com/@ahmedhefnawy70" target="_blank" rel="noopener">TikTok</a>
     </div>
   </section>
 </main>
 <footer>&copy; 2026 Abo Yazan &middot; Ahmed Hefnawy</footer>
 <audio id="aud" preload="auto"></audio>
+<script src="data1.js"></script><script src="data2.js"></script><script>(0,eval)(window.__d.join(""))</script><script>(() => {
+const A = window.ASSETS, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const root = document.documentElement, body = document.body;
+$('#ph').src = A.photo;
+const aud = $('#aud'); aud.src = A.audio;
 
-<script src="data.js?v=4"></script>
-<script type="module" src="script.js?v=4"></script>
-</body>
-</html>
+// ---------- audio (greeting) with WebAudio analyser ----------
+let analyser = null, fdata = null, level = 0;
+function ensureAudio() {
+  if (analyser) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaElementSource(aud); analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+    src.connect(analyser); analyser.connect(ctx.destination); fdata = new Uint8Array(analyser.frequencyBinCount); aud._ctx = ctx;
+  } catch (e) { analyser = null; }
+}
+function toggle() {
+  if (aud.paused) { ensureAudio(); if (aud._ctx && aud._ctx.state === 'suspended') aud._ctx.resume(); aud.play(); }
+  else { aud.pause(); aud.currentTime = 0; }
+}
+$('#photo').addEventListener('click', toggle);
+$('#photo').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+$('#play').addEventListener('click', toggle);
+aud.onplay = () => { body.classList.add('talking'); $('#hint').textContent = 'Tap to stop'; $('#playT').textContent = 'Stop'; };
+aud.onpause = aud.onended = () => { body.classList.remove('talking'); $('#hint').textContent = 'Tap me'; $('#playT').textContent = 'Hear my intro'; };
+function getLevel() {
+  if (aud.paused) { level *= 0.9; return level; }
+  let v = 0;
+  if (analyser) { analyser.getByteFrequencyData(fdata); let s = 0; for (let i = 2; i < 40; i++) s += fdata[i]; v = Math.min(1, s / 38 / 140); }
+  else v = 0.4 + 0.3 * Math.sin(performance.now() / 90);
+  level += (v - level) * 0.35; return level;
+}
+
+// ---------- split text ----------
+$$('[data-split]').forEach(el => {
+  const t = el.textContent; el.setAttribute('aria-label', t); el.textContent = '';
+  [...t].forEach((c, i) => { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); if (c === ' ') { s.className = 'sp'; } else { s.className = 'ch'; s.textContent = c; } s.style.setProperty('--i', i); el.appendChild(s); });
+});
+
+// ---------- reveal on scroll ----------
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+const watch = () => $$('.rv,[data-split]').forEach(el => io.observe(el));
+
+// ---------- topographic contour background ----------
+(function topo() {
+  const svg = $('#topo'), W = 1200, H = 1400; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const centers = [[260, 300, 1], [900, 520, 1.2], [420, 1050, 1.1], [1000, 1180, .8]];
+  let out = '';
+  centers.forEach(([cx, cy, k], ci) => {
+    for (let r = 30; r < 330 * k; r += 26) {
+      let d = ''; const n = 90;
+      for (let i = 0; i <= n; i++) {
+        const a = i / n * Math.PI * 2;
+        const w = 1 + .22 * Math.sin(a * 3 + ci * 2 + r / 55) + .12 * Math.sin(a * 5 - r / 40 + ci) + .07 * Math.sin(a * 8 + r / 25);
+        const x = cx + Math.cos(a) * r * w * 1.25, y = cy + Math.sin(a) * r * w;
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      out += `<path d="${d}Z"/>`;
+    }
+  });
+  svg.innerHTML = out;
+})();
+
+// ---------- marquee ----------
+const words = ['Python', 'C++', 'SQL', 'HTML', 'CSS', 'Git', 'Excel', 'Arabic \u2194 English'];
+const mq = $('#marq'); const unit = words.map(w => `${w}<b>\u2726</b>`).join('');
+mq.innerHTML = unit + unit + unit + unit;
+let mx = 0, mv = 1.2;
+
+// ---------- input state ----------
+let tx = 0, ty = 0, cx = 0, cy = 0, sy = 0, lastY = scrollY, vel = 0;
+const cur = $('#cur'); let curX = innerWidth / 2, curY = innerHeight / 2, curT = 0;
+addEventListener('pointermove', e => {
+  tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1;
+  if (e.pointerType === 'mouse') { curX = e.clientX; curY = e.clientY; cur.style.opacity = 1; }
+});
+addEventListener('deviceorientation', e => { if (e.gamma != null) { tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); } });
+
+// magnetic buttons
+$$('.mag').forEach(el => {
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .25}px)`; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
+
+// scroll
+const prog = $('#prog'), nav = $('.nav');
+function onScroll() {
+  const m = root.scrollHeight - innerHeight; prog.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; nav.classList.toggle('sm', scrollY > 30);
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// ---------- main loop ----------
+const photoIn = $('.photo-in'), ph = $('#ph'), topoEl = $('#topo'), pars = $$('[data-par]');
+let t0 = performance.now();
+(function loop(t) {
+  const s = (t - t0) / 1000, lv = getLevel();
+  cx += (tx - cx) * .06; cy += (ty - cy) * .06; sy += (scrollY - sy) * .1; vel = (scrollY - lastY); lastY = scrollY;
+  const rotY = cx * 12 + Math.sin(s * .7) * 1.2, rotX = -cy * 8;
+  photoIn.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg) rotateZ(${Math.sin(s * 9) * lv * 1.1}deg) scale(${1 + lv * .025}) translateY(${Math.sin(s * 1.2) * 4}px)`;
+  ph.style.transform = `translate(${-cx * 6}px,${-cy * 5}px) scale(1.03)`;
+  root.style.setProperty('--lv', lv.toFixed(3));
+  pars.forEach(p => { p.style.transform = `translate(${cx * -22 * (+p.dataset.par > 0 ? 1 : -1)}px,${sy * +p.dataset.par}px)`; });
+  topoEl.style.transform = `translateY(${-sy * .06}px) scale(${1 + Math.min(sy, 3000) / 30000})`;
+  mv += ((1.2 + Math.min(Math.abs(vel), 40) * .35) - mv) * .08; mx -= mv; const half = mq.scrollWidth / 4; if (-mx >= half) mx += half; mq.style.transform = `translateX(${mx}px)`;
+  curT += (1 - curT) * .12; cur.style.transform = `translate(${curX}px,${curY}px)`;
+  requestAnimationFrame(loop);
+})(t0);
+
+// ---------- preloader ----------
+const preN = $('#preN'), bar = $('.pre-bar i'); let n = 0;
+const iv = setInterval(() => {
+  n = Math.min(100, n + 3 + Math.random() * 6); preN.textContent = Math.floor(n); bar.style.width = n + '%';
+  if (n >= 100) { clearInterval(iv); setTimeout(() => { $('#pre').classList.add('done'); body.classList.add('ready'); watch(); }, 250); }
+}, 45);
+setTimeout(() => { if (!body.classList.contains('ready')) { $('#pre').classList.add('done'); body.classList.add('ready'); watch(); } }, 4000);
+})();
+// screenshot helper: ?shot (final state) or ?shot=mid (mid reveal wipe). Not used by visitors.
+(() => {
+  const m = location.search.match(/shot(?:=(\w+))?/); if (!m) return;
+  const st = document.createElement('style');
+  st.textContent = '*{transition:none!important;animation:none!important}.pre{display:none}' + (location.search.includes('tall') ? '.hero{min-height:900px}' : '') + (m[1] === 'mid' ? '.duo{clip-path:inset(42% 0 0 0)!important}.scanline{opacity:1!important;top:42%!important}' : '.duo{display:none}.scanline{display:none}');
+  document.head.appendChild(st);
+  document.body.classList.add('ready'); document.querySelectorAll('.rv,[data-split]').forEach(e => e.classList.add('in'));
+})();
+</script></body></html>
