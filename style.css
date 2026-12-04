@@ -11,7 +11,7 @@ body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-s
 .prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:9;background:linear-gradient(90deg,#2fa88a,#4a90e2,#ffb98a);transform-origin:0 50%;transform:scaleX(0)}
 .nav.sm{padding:6px 20px;box-shadow:0 6px 20px #4a90e222}
 .nav{transition:.3s;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#0b1020b3;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}
-.logo{font-weight:800;color:var(--ink);text-decoration:none;background:#5eead42a;color:var(--accent);padding:6px 10px;border-radius:10px;border:1px solid #5eead455}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;background:#5eead42a;color:var(--accent);padding:6px 10px;border-radius:10px;border:1px solid #5eead455}
 .nav nav a{margin-left:16px;color:var(--mute);text-decoration:none;font-size:15px}
 .nav nav a:hover{color:var(--accent)}
 main{max-width:1000px;margin:0 auto;padding:0 18px 40px}
@@ -67,3 +67,8 @@ h1{background:linear-gradient(90deg,#e8f1ff,#9ff3e4 60%,#9bbcff);-webkit-backgro
 .frame{position:absolute;left:50%;top:50%;width:min(62vw,280px);aspect-ratio:3/4.1;margin:calc(min(62vw,280px) * -.512) 0 0 calc(min(62vw,280px) * -.5);border-radius:28px;overflow:hidden;border:1px solid #ffffff40;box-shadow:0 0 calc(30px + var(--lv,0) * 60px) #5eead466,0 25px 60px #000000aa;will-change:transform}
 .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
 .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff1f 50%,transparent 65%);background-position:var(--sx,0) 0;mix-blend-mode:screen;pointer-events:none}
+
+.logo{padding:3px 12px 3px 4px!important;background:#000!important;border:1px solid #ffffff2e!important;border-radius:12px!important;color:#fff!important;font-family:Georgia,'Times New Roman',serif;letter-spacing:.06em;font-size:15px}
+.logo img{height:34px;width:auto;display:block;border-radius:8px}
+.brand{margin:6px 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:14px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);text-shadow:0 0 18px #5eead488}
+@media(max-width:480px){.logo span{display:none}.logo{padding:3px 4px!important}}
