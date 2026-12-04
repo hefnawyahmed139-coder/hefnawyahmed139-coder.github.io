@@ -17,21 +17,13 @@
 
 <main id="top">
   <section class="hero">
-    <div class="hero-text">
-      <p class="hello">Hi, I'm</p>
-      <h1>Ahmed Hefnawy</h1>
-      <p class="role">Computer science student &middot; Python &amp; C++</p>
-      <p class="where">Abu Kabir, Sharqia, Egypt</p>
-      <div class="cta">
-        <button id="play" class="btn primary" type="button"><span class="ico">&#9654;</span> Hear my intro</button>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
-    </div>
-    <div class="hero-3d">
-      <div id="scene" class="scene" aria-label="Ahmed's photo as a 3D figure that follows your pointer"></div>
+    <div class="hero-3d" id="hero3d" role="button" tabindex="0" aria-label="Tap Ahmed's photo to hear his intro">
+      <div id="scene" class="scene"></div>
       <img id="fallback" class="fallback" alt="Ahmed Hefnawy" hidden>
-      <div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="tap" id="tap">Tap my photo</div>
     </div>
+    <h1>Ahmed Hefnawy</h1>
+    <p class="role">Computer science student &middot; Zagazig University</p>
   </section>
 
   <section id="about" class="card reveal">
