@@ -13,7 +13,7 @@
 
   var I18N = {
     ar: {
-      'app.title': '𝑨𝒃𝒐 𝒀𝒂𝒛𝒂𝒏',
+      'app.title': 'Abo Yazan',
       'app.sub': 'برنامج الفاتورة — نسخة ويب',
       'app.pill': 'يعمل بدون إنترنت',
       'form.title': 'بيانات الطلب',
@@ -56,7 +56,7 @@
       'toast.newOrder': 'بدأت فاتورة جديدة'
     },
     en: {
-      'app.title': '𝑨𝒃𝒐 𝒀𝒂𝒛𝒂𝒏',
+      'app.title': 'Abo Yazan',
       'app.sub': 'Invoice app — web edition',
       'app.pill': 'Works offline',
       'form.title': 'Order details',
