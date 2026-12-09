@@ -144,6 +144,19 @@ footer{text-align:center;color:var(--mute);padding:70px 20px 40px;font-size:13px
  .scrollhint{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pre{display:none}.duo{display:none}.rv,[data-split] .ch{opacity:1;transform:none}.stk{opacity:1;transform:none}}
+.contact .lead{max-width:54ch;color:var(--mute);font-size:16px;line-height:1.6;margin:12px 0 26px;text-align:left}
+.contact .cta{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px}
+.contact .btn{display:inline-flex;align-items:center;gap:10px;min-width:0;padding:15px 22px;border-radius:12px;font-weight:700;font-size:15px;letter-spacing:.02em;text-decoration:none;transition:.25s;border:1px solid transparent}
+.contact .btn.primary{background:var(--cy);color:#04112b;border-color:var(--cy)}
+.contact .btn.primary .addr{font-weight:600;opacity:.78;font-size:13.5px;letter-spacing:0;overflow-wrap:anywhere}
+.contact .btn.primary:hover{transform:translateY(-2px);box-shadow:0 0 30px #5ad6ff55}
+.contact .btn.ghost{background:#0b1b33;color:#eaf2ff;border-color:var(--line)}
+.contact .btn.ghost:hover{border-color:#5ad6ff66;transform:translateY(-2px)}
+.contact .socials{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.contact .socials a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:.2s}
+.contact .socials a:hover{color:var(--cy);border-color:#5ad6ff66}
+.contact .socials i{font-style:normal;opacity:.3}
+@media(max-width:640px){.contact .cta{flex-direction:column;align-items:stretch}.contact .btn{justify-content:center;text-align:center}.contact .btn.primary{flex-direction:column;gap:3px}}
 </style></head><body><div id="pre" class="pre" aria-hidden="true">
   <div class="pre-in"><div class="pre-name">ABO YAZAN</div><div class="pre-bar"><i></i></div><div class="pre-n"><span id="preN">0</span>%</div></div>
 </div>
@@ -265,14 +278,14 @@ struct Item {
   <section id="contact" class="sec contact">
     <p class="num rv">06 &mdash; Contact</p>
     <h2 class="big" data-split>Let's talk</h2>
-    <div class="links rv">
-      <a class="mag" href="cv.pdf" download="Ahmed_Hefnawy_CV.pdf" dir="auto"><b>Download CV · تحميل السيرة</b></a><a class="mag" href="mailto:hefnawyahmed139@gmail.com">Email</a>
-      <a class="mag" href="https://github.com/hefnawyahmed139-coder" target="_blank" rel="noopener">GitHub</a>
-      <a class="mag" href="https://www.linkedin.com/in/ahmed-hefnawy-736302446/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="mag" href="https://www.codedex.io/@abonasser2008" target="_blank" rel="noopener">Codedex</a>
-      <a class="mag" href="https://www.instagram.com/abo_nasser1938" target="_blank" rel="noopener">Instagram</a>
-      <a class="mag" href="https://www.tiktok.com/@ahmedhefnawy70" target="_blank" rel="noopener">TikTok</a>
+    <p class="lead rv">I build web apps in HTML, CSS and JavaScript, in Arabic and English.</p>
+    <div class="cta rv">
+      <a class="btn primary" href="mailto:hefnawyahmed139@gmail.com"><span>Email</span><span class="addr">hefnawyahmed139@gmail.com</span></a>
+      <a class="btn ghost" href="cv.pdf" download="Ahmed_Hefnawy_CV.pdf" dir="auto"><b>Download CV · تحميل السيرة</b></a>
     </div>
+    <nav class="socials rv" aria-label="Profiles">
+      <a href="https://github.com/hefnawyahmed139-coder" target="_blank" rel="noopener">GitHub</a><i>/</i><a href="https://www.linkedin.com/in/ahmed-hefnawy-736302446/" target="_blank" rel="noopener">LinkedIn</a><i>/</i><a href="https://www.codedex.io/@abonasser2008" target="_blank" rel="noopener">Codedex</a><i>/</i><a href="https://www.instagram.com/abo_nasser1938" target="_blank" rel="noopener">Instagram</a><i>/</i><a href="https://www.tiktok.com/@ahmedhefnawy70" target="_blank" rel="noopener">TikTok</a>
+    </nav>
   </section>
 </main>
 <footer>&copy; 2026 Abo Yazan &middot; Ahmed Hefnawy</footer>
